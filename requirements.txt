@@ -1,0 +1,9 @@
+sentence-transformers
+numpy
+ollama
+einops
+umap-learn
+hdbscan
+plotly
+scikit-learn
+pandas

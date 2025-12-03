@@ -1,0 +1,18 @@
+# Large embedding files
+embeddings.pkl
+embeddings.pkl.checkpoint.tmp
+*.pkl
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/

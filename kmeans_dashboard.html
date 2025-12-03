@@ -1,0 +1,165 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>K-means Clustering Dashboard</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+                background-color: #f5f5f5;
+            }
+            h1 {
+                color: #333;
+                text-align: center;
+            }
+            .summary {
+                background-color: white;
+                padding: 20px;
+                margin: 20px 0;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .summary h2 {
+                color: #444;
+                margin-top: 0;
+            }
+            .metric {
+                display: inline-block;
+                margin: 10px 20px;
+                padding: 15px;
+                background-color: #e8f4f8;
+                border-radius: 5px;
+            }
+            .metric-label {
+                font-size: 14px;
+                color: #666;
+            }
+            .metric-value {
+                font-size: 24px;
+                font-weight: bold;
+                color: #2196F3;
+            }
+            .chart-container {
+                background-color: white;
+                margin: 20px 0;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .chart-title {
+                color: #555;
+                margin-bottom: 10px;
+            }
+            iframe {
+                border: none;
+                width: 100%;
+            }
+            .recommendation {
+                background-color: #fff3cd;
+                border-left: 4px solid #ffc107;
+                padding: 15px;
+                margin: 20px 0;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>K-means Clustering Analysis Dashboard</h1>
+
+        <div class="summary">
+            <h2>Optimal K Selection Summary</h2>
+            <div class="recommendation">
+                <strong>Recommended k = 2</strong> (based on Silhouette Score method)
+            </div>
+            <div class="metric">
+                <div class="metric-label">Elbow Method</div>
+                <div class="metric-value">k = 4</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Silhouette Score</div>
+                <div class="metric-value">k = 2</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Davies-Bouldin</div>
+                <div class="metric-value">k = 7</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Calinski-Harabasz</div>
+                <div class="metric-value">k = 30</div>
+            </div>
+        </div>
+
+        <div class="summary">
+            <h2>Final Clustering Metrics (k=2)</h2>
+            <div class="metric">
+                <div class="metric-label">Silhouette Score</div>
+                <div class="metric-value">0.3874</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Davies-Bouldin Index</div>
+                <div class="metric-value">0.9980</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Calinski-Harabasz Score</div>
+                <div class="metric-value">71119.9</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Total Points</div>
+                <div class="metric-value">101,650</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2 class="chart-title">1. Elbow Method</h2>
+            <p>Look for the "elbow" point where the rate of inertia decrease slows down.</p>
+            <iframe src="kmeans_elbow_method.html" height="650"></iframe>
+        </div>
+
+        <div class="chart-container">
+            <h2 class="chart-title">2. Silhouette Score Method</h2>
+            <p>Higher scores indicate better-defined clusters. Optimal k has the maximum score.</p>
+            <iframe src="kmeans_silhouette_score.html" height="650"></iframe>
+        </div>
+
+        <div class="chart-container">
+            <h2 class="chart-title">3. Davies-Bouldin Index</h2>
+            <p>Lower scores indicate better cluster separation. Optimal k has the minimum score.</p>
+            <iframe src="kmeans_davies_bouldin.html" height="650"></iframe>
+        </div>
+
+        <div class="chart-container">
+            <h2 class="chart-title">4. Calinski-Harabasz Score</h2>
+            <p>Higher scores indicate better-defined clusters. Optimal k has the maximum score.</p>
+            <iframe src="kmeans_calinski_harabasz.html" height="650"></iframe>
+        </div>
+
+        <div class="chart-container">
+            <h2 class="chart-title">5. Combined Metrics Comparison</h2>
+            <p>All metrics normalized for easy comparison. Look for peaks in the curves.</p>
+            <iframe src="kmeans_combined_metrics.html" height="650"></iframe>
+        </div>
+
+        <div class="chart-container">
+            <h2 class="chart-title">6. Final K-means Clustering (k=2)</h2>
+            <p>2D UMAP projection showing the final cluster assignments.</p>
+            <iframe src="kmeans_2d_scatter.html" height="850"></iframe>
+        </div>
+
+        <div class="chart-container">
+            <h2 class="chart-title">7. Cluster Size Distribution</h2>
+            <p>Distribution of points across the 2 clusters.</p>
+            <iframe src="kmeans_cluster_distribution.html" height="650"></iframe>
+        </div>
+
+        <div class="summary">
+            <h2>How to Interpret the Results</h2>
+            <ul>
+                <li><strong>Elbow Method:</strong> Find the k where adding more clusters doesn't significantly reduce inertia</li>
+                <li><strong>Silhouette Score:</strong> Choose k with the highest score (closer to 1.0 = better separation)</li>
+                <li><strong>Davies-Bouldin Index:</strong> Choose k with the lowest score (closer to 0 = better separation)</li>
+                <li><strong>Calinski-Harabasz:</strong> Choose k with the highest score (higher = more defined clusters)</li>
+            </ul>
+        </div>
+    </body>
+    </html>
+    
